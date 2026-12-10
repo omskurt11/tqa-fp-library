@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Borrowing and Returning Mockup</title>
+<style>
+body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+.container { background: white; padding: 25px; border: 1px solid #ccc; }
+input, button, select { padding: 10px; margin: 8px 0; width: 100%; box-sizing: border-box; }
+button { background: #263b59; color: white; border: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Borrowing and Returning</h2>
+<p>Requirements: REQ-F05, REQ-F06, REQ-F08</p>
+<h3>Borrow a Book</h3>
+<label>Student ID</label>
+<input placeholder="Enter student ID">
+<label>Book</label>
+<input placeholder="Enter book title or ISBN">
+<label>Borrowing Date</label>
+<input type="date">
+<p>Due Date: Automatically calculated by the system (14 calendar days)</p>
+<button>Confirm Borrowing</button>
+<hr>
+<h3>Return a Book</h3>
+<label>Transaction ID</label>
+<input placeholder="Enter transaction ID">
+<button>Confirm Return</button>
+<p>Transaction Status: Borrowed / Returned</p>
+</div>
+</body>
+</html>

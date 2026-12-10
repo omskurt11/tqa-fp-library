@@ -1,14 +1,12 @@
-
-# Library Borrowing Management System
+﻿# Library Borrowing Management System
 
 ## Project Description
 A web-based system designed to manage library books, student records, borrowing transactions, and book returns.
 
 ## Organization
-An existing local school library.
+University of Cebu Lapu-Lapu and Mandaue Library
 
-## Team Members
-
+## Student Information
 | Full Name | GitHub Username | Role |
 |---|---|---|
 | Kurt Ethan Efe | omskurt11 | Test Lead, Developer, Manual and Non-Functional Tester, Automation Tester |
@@ -28,8 +26,16 @@ An existing local school library.
 6. Overdue Monitoring
 7. Search and Filter
 
-## Project Structure
-- app/ - Application source code
-- docs/ - Project documentation
-- tests/ - Testing files
-- evidence/ - Screenshots and test reports
+## How to Run the Application
+
+### 1. Install Python
+Make sure Python is installed on your computer.
+
+### 2. Install Dependencies
+Open PowerShell in the project folder and run:
+
+```powershell
+py -m pip install -r app/requirements.txt
+
+
+
