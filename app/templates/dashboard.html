@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ session.get('username') }}.</p>
+<div class="stats">
+    <div class="stat"><h3>{{ books_count }}</h3><p>Total Books</p></div>
+    <div class="stat"><h3>{{ students_count }}</h3><p>Registered Students</p></div>
+    <div class="stat"><h3>{{ borrowed_count }}</h3><p>Borrowed Books</p></div>
+    <div class="stat"><h3>{{ overdue_count }}</h3><p>Overdue Books</p></div>
+</div>
+<h3>Quick access</h3>
+<p><a href="{{ url_for('books') }}">Browse the book collection</a></p>
+{% if session.get('role') == 'Librarian' %}
+<p><a href="{{ url_for('borrow') }}">Record a book borrowing</a></p>
+<p><a href="{{ url_for('transactions') }}">Manage transactions</a></p>
+{% endif %}
+{% endblock %}

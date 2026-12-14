@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="login-box">
+    <h2>Sign in</h2>
+    <p>Enter your demo account credentials.</p>
+    <form method="POST">
+        <label>Username</label>
+        <input name="username" minlength="4" maxlength="30" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+</section>
+{% endblock %}

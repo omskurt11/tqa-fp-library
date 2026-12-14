@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Student History{% endblock %}
+{% block content %}
+<h2>Student Borrowing History</h2>
+<form method="GET" class="search-form">
+<select name="student_id" required>
+<option value="">Select student</option>
+{% for student in students %}
+<option value="{{ student.student_id }}" {% if selected_student == student.student_id %}selected{% endif %}>
+{{ student.school_id }} - {{ student.full_name }}
+</option>
+{% endfor %}
+</select>
+<button>View History</button>
+</form>
+<div class="table-wrap"><table>
+<thead><tr><th>Book</th><th>ISBN</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Status</th></tr></thead>
+<tbody>
+{% for item in records %}
+<tr><td>{{ item.title }}</td><td>{{ item.isbn }}</td><td>{{ item.borrow_date }}</td><td>{{ item.due_date }}</td><td>{{ item.return_date or '-' }}</td><td>{{ item.status }}</td></tr>
+{% else %}
+<tr><td colspan="6">No borrowing history to display.</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

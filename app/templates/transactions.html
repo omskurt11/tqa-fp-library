@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+<h2>Borrowing Transactions</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Student</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for item in transactions %}
+<tr>
+<td>{{ item.transaction_id }}</td>
+<td>{{ item.school_id }} - {{ item.full_name }}</td>
+<td>{{ item.title }}</td><td>{{ item.borrow_date }}</td><td>{{ item.due_date }}</td><td>{{ item.status }}</td>
+<td>
+{% if item.status == 'Borrowed' %}
+<form method="POST" action="{{ url_for('return_book', transaction_id=item.transaction_id) }}">
+<button>Mark Returned</button>
+</form>
+{% else %}Returned{% endif %}
+</td>
+</tr>
+{% else %}
+<tr><td colspan="7">No transactions recorded.</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

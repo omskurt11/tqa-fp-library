@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Borrow Book{% endblock %}
+{% block content %}
+<h2>Record Book Borrowing</h2>
+<section class="panel">
+<form method="POST">
+<label>Student</label>
+<select name="student_id" required>
+<option value="">Select student</option>
+{% for student in students %}
+<option value="{{ student.student_id }}">{{ student.school_id }} - {{ student.full_name }}</option>
+{% endfor %}
+</select>
+<label>Available book</label>
+<select name="book_id" required>
+<option value="">Select book</option>
+{% for book in books %}
+<option value="{{ book.book_id }}">{{ book.title }} - {{ book.author }}</option>
+{% endfor %}
+</select>
+<label>Borrowing date</label>
+<input type="date" name="borrow_date" value="{{ today }}" required>
+<button type="submit">Confirm Borrowing</button>
+</form>
+<p>Due date is automatically calculated as 14 calendar days after borrowing.</p>
+</section>
+{% endblock %}

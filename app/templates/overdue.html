@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Overdue Books{% endblock %}
+{% block content %}
+<h2>Overdue Borrowed Books</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Transaction</th><th>Student</th><th>Book</th><th>Due Date</th></tr></thead>
+<tbody>
+{% for item in transactions %}
+<tr><td>{{ item.transaction_id }}</td><td>{{ item.school_id }} - {{ item.full_name }}</td><td>{{ item.title }}</td><td>{{ item.due_date }}</td></tr>
+{% else %}
+<tr><td colspan="4">There are no overdue books.</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}
